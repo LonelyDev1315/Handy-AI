@@ -1,14 +1,39 @@
-"name": "HANDY AI",
-  "short_name": "HANDY AI",
-  "start_url": "./index.html",
-  "display": "standalone",
+{
   "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "description": "Websites for you and your projects, hosted directly from your GitHub repository. Just edit, push, and your changes are live.",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Handy AI",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Handy",
+  "start_url": "/",
+  "theme_color": "#ffffff",
   "icons": [
     {
-      "src": "icon.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "https://github.io/favicon.ico",
+      "type": "image/x-icon",
+      "isSquare": false,
+      "isPng": false,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 0,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    },
+    {
+      "src": "https://github.io/favicon.ico",
+      "type": "image/x-icon",
+      "isSquare": false,
+      "isPng": false,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 0,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
     }
-  ]
+  ],
+  "id": "Handy AI"
 }
