@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#8B40F2"><title>HANDY AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+<header class="top">
+ <button class="chip" id="meBtn"><span class="av" id="topAv">?</span><span id="topName">Войти</span></button>
+ <h1 class="logo" id="logo">HANDY AI</h1>
+ <div class="top-r"><div class="search"><input id="q" placeholder="Fandom search" autocomplete="off"><i>⌕</i><div class="pop panel"><h3>Теги</h3><div class="row" id="tagPop"></div></div></div><button class="round" id="gear" aria-label="Настройки">⚙</button></div>
+</header>
+<main>
+ <section class="page on" id="p-home">
+  <div class="center"><p>Create anything</p><button class="btn start" id="startBtn">start creating</button></div>
+  <div class="modes" id="modes"></div>
+  <div class="phead"><h2 id="resTitle">Персонажи</h2><div class="row" id="activeTags"></div></div>
+  <div class="grid" id="homeGrid"></div>
+ </section>
+
+ <section class="page" id="p-create">
+  <h2>Создание персонажа</h2>
+  <div class="panel"><h3>Создать с помощью ИИ</h3><p class="sub">Загрузи страницу (txt, md, html) или вставь текст — анкета заполнится сама. Сейчас разбор идёт по шаблонам «Имя:», «Возраст:» и т.д.; настоящая генерация требует ИИ-сервера.</p>
+   <label class="up">Загрузить страницы<input type="file" id="impFile" accept=".txt,.md,.html,.htm" multiple hidden></label>
+   <textarea id="impText" rows="3" placeholder="…или вставь текст страницы"></textarea><button class="btn full" id="impBtn">✦ Заполнить анкету</button></div>
+  <div class="studio"><div>
+   <div class="panel"><h3>Анкета персонажа</h3><p class="sub">Основная информация</p>
+    <div class="avup"><div class="avp" id="cAvPrev">✦</div><div><label class="up" style="margin:0">Фото аватара<input type="file" id="cAv" accept="image/*" hidden></label></div></div>
+    <div class="two"><label>Имя<input id="cName" maxlength="45"></label><label>Pronouns<input id="cPron" placeholder="she / her"></label><label>Возраст<input id="cAge" type="number" min="1"></label><label>Фандом<input id="cFandom" placeholder="Original"></label></div>
+    <label>Краткое описание<textarea id="cDesc" rows="2"></textarea></label><label>Лор<textarea id="cLore" rows="5"></textarea></label>
+    <div class="two"><label>Likes<textarea id="cLikes" rows="2"></textarea></label><label>Dislikes<textarea id="cDislikes" rows="2"></textarea></label></div></div>
+   <div class="panel"><h3>Сценарий</h3><p class="sub">С чего начинается история</p><label>Сценарий<textarea id="cScen" rows="4"></textarea></label><label>Первое сообщение<textarea id="cGreet" rows="3" placeholder="*Персонаж замечает тебя.* Привет!"></textarea></label></div></div>
+  <div>
+   <div class="panel"><h3>Режим и теги</h3><p class="sub">По ним работает поиск</p><div class="seg" id="cMode"></div><label>Теги<input id="cTagIn" placeholder="Введи тег и нажми Enter"></label><div class="chips" id="cTags"></div><div class="row" id="cSug" style="margin-top:10px"></div>
+    <label class="sw"><span>Публичный<small>Боты по умолчанию публичные</small></span><input type="checkbox" id="cPub" checked></label></div>
+   <div class="panel"><h3>Манера общения</h3><p class="sub">Тяни сердечко</p><div id="sliders"></div>
+    <label>Длина сообщений</label><div class="seg" id="cLen"></div><label>Стиль / рейтинг</label><div class="seg" id="cRate"></div></div>
+   <button class="btn full" id="saveChar">✦ Сохранить персонажа</button></div></div>
+ </section>
+
+ <section class="page" id="p-profile">
+  <div class="phead"><h2>Профиль</h2><div class="row"><button class="btn" id="newChar">Создать персонажа</button><button class="btn sec" id="newPers">Создать персону</button></div></div>
+  <div class="prof"><div class="panel"><div class="grid" id="pGrid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin:0"></div>
+   <div class="ptabs"><button class="tg on" data-pt="chars">chars</button><button class="tg" data-pt="pers">personas</button></div></div>
+   <aside class="panel pside"><div class="av big" id="pAv">?</div><h2 id="pName"></h2><div id="pUser" style="opacity:.7"></div><p class="bio" id="pBio"></p><div class="st"><span>Following: [N/A]</span><span>Followers: [N/A]</span></div>
+    <button class="btn sec full" id="editP">Редактировать профиль</button></aside></div>
+ </section>
+
+ <section class="page" id="p-settings">
+  <h2>Настройки</h2>
+  <div class="panel"><h3>Внешний вид</h3><p class="sub">Цвета растекаются от выбранного круга</p><div class="seg" id="sMode"></div><div class="row" id="themes" style="gap:18px;margin:16px 0"></div><label>Анимация интерфейса</label><div class="seg" id="sDeco"></div></div>
+  <div class="panel"><h3>Preferences</h3><p class="sub">Контент и приватность</p>
+   <label class="sw"><span>Показывать Spicy ботов<small>Бот с ободком-сердечком</small></span><input type="checkbox" id="pSpicy"></label>
+   <label class="sw"><span>Показывать NSFW ботов (18+)<small>Бот с залитым сердечком</small></span><input type="checkbox" id="pNsfw"></label>
+   <label class="sw"><span>Другие видят моих ботов<small>Публичные боты в поиске</small></span><input type="checkbox" id="pPub"></label>
+   <label class="sw"><span>Мой профиль виден другим</span><input type="checkbox" id="pProf"></label></div>
+  <div class="panel"><h3>Подключение ИИ</h3><p class="sub">Адрес твоего сервера (POST). Ему уходят персонаж, его рейтинг (Light / Normal / Spicy / NSFW), настройки манеры и история; ответ — JSON {"text":"…"}</p><label>Формат запроса<select id="apiFmt"><option value="openai">OpenAI-совместимый (model + messages)</option><option value="custom">Свой JSON (character, style, messages)</option></select></label><label>Модель (для OpenAI-формата)<input id="apiModel" placeholder="например, gpt-4o-mini или имя локальной модели"></label><label>Endpoint<input id="apiUrl" placeholder="https://твой-сервер/chat"></label><label>API-ключ (необязательно)<input id="apiKey" type="password" placeholder="Bearer-токен"></label></div>
+  <div class="panel"><h3>Аккаунт</h3><p class="sub">Только юзернейм и пароль, без почты</p><button class="btn full" id="authBtn">Войти / Зарегистрироваться</button><button class="btn sec full" id="outBtn">Выйти</button></div>
+ </section>
+</main>
+
+<aside class="drawer" id="drawer"><div class="dtab" id="dtab"><span>»</span></div><h2>Мои чаты</h2><div id="chatList" style="overflow:auto"></div></aside><div class="scrim" id="scrim"></div>
+
+<section class="chat" id="chat"><aside class="cside"><h3>Чаты</h3><div id="chatSide"></div></aside>
+ <div class="cmain"><header class="chead"><button class="round" id="cBack">←</button><span class="av" id="chAv"></span><div class="t"><b id="chName"></b><small id="chBy"></small></div><button class="round" id="chDel" title="Удалить чат">🗑</button></header>
+  <div class="msgs" id="msgs"><div id="msgsIn"></div></div>
+  <div class="comp"><div><textarea id="cIn" rows="1"></textarea><button class="btn" id="cSend">➤</button></div></div></div></section>
+
+<div class="mb" id="mb"><div class="panel" id="mc"></div></div><div class="toast" id="toast"></div>
+<script src="script.js"></script></body></html>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }
+</script>
